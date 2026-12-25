@@ -1,0 +1,9 @@
+old url,new url (301),why
+/product-development/,/custom-software-development/mvp-development/,"Same topic, clearer name"
+/creative-design/,/ui-ux-design/,Owner decision: the page becomes the UI/UX design page. The brief’s default was /white-label/web-design/.
+/accounting-workflow-automation/,/accounting-automation/,Two pages competed for the same searches
+/bookkeeping-automation-ai/,/accounting-automation/,Merged into the accounting page
+/automate-accounting-client-onboarding/,/accounting-client-onboarding-checklist/,Three overlapping onboarding posts become one
+/best-way-to-onboard-new-accounting-clients/,/accounting-client-onboarding-checklist/,Three overlapping onboarding posts become one
+http://virtechion.com/*,https://virtechion.com/$1,Force HTTPS (host setting)
+https://www.virtechion.com/*,https://virtechion.com/$1,One host only (host setting or Rank Math)
