@@ -1016,3 +1016,9 @@ a.lc-tile:hover{transform:translateY(-7px) rotate(-.5deg);border-color:var(--ink
 .lc-card .lc-go{width:34px;height:34px;right:1.1rem;bottom:1.05rem}
 .lc-card::after{background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 35%),linear-gradient(to top,rgba(var(--ac),.2),rgba(var(--ac),0) 40%)}
 @media (max-width:600px){.lc-card{aspect-ratio:4/3.3}}
+
+/* phone menu: the open menu scrolls inside the screen */
+@media (max-width:1000px){
+  .mainnav.open{max-height:calc(100vh - 6.5rem);max-height:calc(100dvh - 6.5rem);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:.3rem}
+  .pill-nav{max-width:100%}
+}
