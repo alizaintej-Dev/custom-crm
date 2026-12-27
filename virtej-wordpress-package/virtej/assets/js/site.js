@@ -2,6 +2,30 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* loading splash: once per visit, plays while the page loads, never longer than a few seconds */
+  (function () {
+    var sp = $('.splash'); if (!sp) return;
+    var root = document.documentElement, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (root.classList.contains('no-splash') || reduced) { sp.classList.add('gone'); return; }
+    var bar = $('.sp-bar i', sp), num = $('.sp-count b', sp), t0 = Date.now(), MIN = 2300, loaded = document.readyState === 'complete', over = false, p = 0;
+    root.classList.add('splashing');
+    window.addEventListener('load', function () { loaded = true; });
+    function finish() {
+      if (over) return; over = true;
+      bar.style.setProperty('--p', 1); num.textContent = '100';
+      try { sessionStorage.setItem('vt-splash', '1'); } catch (e) {} try { if (!window.name) window.name = 'vt-splash'; } catch (e) {}
+      setTimeout(function () { sp.classList.add('done'); }, 250);
+      setTimeout(function () { sp.classList.add('gone'); root.classList.remove('splashing'); }, 1700);
+    }
+    (function tick() {
+      if (over) return;
+      var t = Date.now() - t0, target = loaded ? 1 : Math.min(.9, t / MIN * .9);
+      p += (Math.min(target, t / MIN) - p) * .12;
+      bar.style.setProperty('--p', p.toFixed(3)); num.textContent = Math.round(p * 100);
+      if ((loaded && t >= MIN) || t > 6000) finish(); else requestAnimationFrame(tick);
+    })();
+  })();
+
   /* nav */
   var nav = $('#mainnav'), tgl = $('.navtoggle');
   if (tgl && nav) tgl.addEventListener('click', function () { tgl.setAttribute('aria-expanded', nav.classList.toggle('open')); });
