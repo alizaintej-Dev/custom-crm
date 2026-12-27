@@ -32,7 +32,7 @@
       <a class="go-btn" data-go href="/contact/">Book a call about this team</a>
     </form>
   </div>
-  <div class="wrap hero-photo"><figure class="ph ph-wide"><img src="/wp-content/themes/virtej/assets/img/photos/engineers-office.jpg" alt="A developer working on a laptop at a wooden desk" width="1600" height="640" loading="eager"></figure></div>
+  <div class="wrap hero-photo"><figure class="ph ph-wide"><img src="/wp-content/themes/virtej/assets/img/photos/engineers-office.jpg" alt="Developers working at their desks in a bright loft office" width="1600" height="640" loading="eager"></figure></div>
 </section>
 
 <section class="proof" aria-label="What we have delivered">
@@ -49,6 +49,7 @@
     <p class="sec-lead">We work in four ways. Pick the one that matches the problem you have today.</p>
     <div class="bento">
       <article class="tile t-aug">
+        <figure class="ph ph-fill"><img src="/wp-content/themes/virtej/assets/img/photos/remote-standup.jpg" alt="A team member on a video call from a colourful office" width="700" height="933" loading="lazy"></figure>
         <div class="tile-in"><h3>Add engineers to your team</h3><p>An engineer joins your team for a monthly seat price. No placement fee.</p>
         <p class="tl"><a href="/staff-augmentation/">IT staff augmentation</a><a href="/hire-dedicated-developers/">Hire dedicated developers</a><a href="/offshore-development/">Offshore development</a></p></div>
       </article>
@@ -62,6 +63,7 @@
         <p class="tl"><a href="/white-label-development/">White-label development</a></p></div>
       </article>
       <article class="tile t-ops">
+        <figure class="ph ph-top"><img src="/wp-content/themes/virtej/assets/img/photos/operations-site.jpg" alt="A warehouse worker holding a tablet between stock shelves" width="900" height="540" loading="lazy"></figure>
         <div class="tile-in"><h3>Run systems for operations</h3><p>Built for multi-site businesses, banks and plants.</p>
         <p class="tl"><a href="/inventory-management-system/">Inventory management system</a><a href="/complaint-management-system/">Complaint management system</a><a href="/workplace-monitoring/">Workplace monitoring</a></p></div>
       </article>
@@ -71,7 +73,7 @@
 
 <section class="sec seat" aria-labelledby="seat-h">
   <div class="wrap seat-grid">
-    <figure class="ph ph-tall"><img src="/wp-content/themes/virtej/assets/img/photos/team-meeting.jpg" alt="Two people talking over notes and a tablet at a table" width="760" height="887" loading="lazy"></figure>
+    <figure class="ph ph-tall"><img src="/wp-content/themes/virtej/assets/img/photos/team-meeting.jpg" alt="An interview with an engineer over a video call" width="760" height="887" loading="lazy"></figure>
     <div>
       <h2 id="seat-h" class="big">How a monthly engineering seat works</h2>
       <p class="sec-lead">An engineering seat is a full-time engineer who works inside your team and stays on Virtej payroll. You rent the seat each month. You do not pay a recruiter fee, and you do not carry local salary, benefits or hiring risk.</p>
@@ -89,10 +91,10 @@
   <div class="wrap">
     <h2 id="who-h" class="big">Who we work with</h2>
     <div class="who-grid">
-      <article><h3>Digital agencies and studios</h3><p>Production capacity under their own brand.</p></article>
-      <article><h3>Software, SaaS and fintech teams</h3><p>Roles that stay open for months.</p></article>
-      <article><h3>IT consultancies and large employers in Malaysia</h3><p>Scarce skills such as Oracle PL/SQL, .NET and Java.</p></article>
-      <article><h3>Operators with many people or sites</h3><p>Mills, plants, warehouses and bank branch networks.</p></article>
+      <article><figure class="ph"><img src="/wp-content/themes/virtej/assets/img/photos/agency-studio.jpg" alt="Three colleagues reviewing work together on a laptop" width="640" height="480" loading="lazy"></figure><h3>Digital agencies and studios</h3><p>Production capacity under their own brand.</p></article>
+      <article><figure class="ph"><img src="/wp-content/themes/virtej/assets/img/photos/product-team.jpg" alt="A product team at a table with a laptop" width="640" height="480" loading="lazy"></figure><h3>Software, SaaS and fintech teams</h3><p>Roles that stay open for months.</p></article>
+      <article><figure class="ph"><img src="/wp-content/themes/virtej/assets/img/photos/consultancy-office.jpg" alt="Consultants in a meeting with laptops and documents" width="640" height="480" loading="lazy"></figure><h3>IT consultancies and large employers in Malaysia</h3><p>Scarce skills such as Oracle PL/SQL, .NET and Java.</p></article>
+      <article><figure class="ph"><img src="/wp-content/themes/virtej/assets/img/photos/operations-plant.jpg" alt="A warehouse supervisor walking the floor with a tablet" width="640" height="480" loading="lazy"></figure><h3>Operators with many people or sites</h3><p>Mills, plants, warehouses and bank branch networks.</p></article>
     </div>
   </div>
 </section>

@@ -288,3 +288,14 @@ article:hover .ph img,a:hover .ph img{transform:scale(1.05)}
 .who-grid article:hover{transform:translateY(-5px)}
 .who-grid h3{margin-top:0}
 .seat .ph-tall{aspect-ratio:6/7}
+
+/* photo variants restored */
+.t-aug{flex-direction:row}.t-aug .ph-fill{flex:0 0 38%;border-radius:0;aspect-ratio:auto;min-height:100%}
+.t-aug .tile-in{flex:1}
+.t-ops{flex-direction:row}.t-ops .ph-top{flex:0 0 40%;aspect-ratio:auto;min-height:100%;border-radius:0}
+.t-ops .tile-in{flex:1;justify-content:center}
+.who-grid article{padding:0;overflow:hidden;border-top-width:1.5px}
+.who-grid article .ph{border-radius:0;aspect-ratio:4/3}
+.who-grid article h3,.who-grid article p{margin-inline:1.3rem}
+.who-grid article h3{margin-top:1rem}.who-grid article p{margin-bottom:1.4rem}
+@media (max-width:1000px){.t-aug,.t-ops{flex-direction:column}.t-aug .ph-fill,.t-ops .ph-top{flex:none;aspect-ratio:5/3;min-height:0}}
