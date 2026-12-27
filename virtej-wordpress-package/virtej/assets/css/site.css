@@ -58,11 +58,11 @@ p{margin:0 0 1rem}ul,ol{list-style:none;margin:0;padding:0}
 .team{margin-top:1.4rem;padding:1.2rem;border-radius:18px;background:var(--paper);min-height:9.5rem}
 .team-h{font:600 .8rem "Hanken Grotesk";color:var(--muted);margin-bottom:.7rem}
 .seats{display:flex;flex-wrap:wrap;gap:.5rem}
-.seat{display:flex;align-items:center;gap:.6rem;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:.4rem .5rem .4rem .85rem;font-weight:700;font-size:.92rem;animation:seatin .4s var(--ease)}
+.pick{display:flex;align-items:center;gap:.6rem;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:.4rem .5rem .4rem .85rem;font-weight:700;font-size:.92rem;animation:seatin .4s var(--ease)}
 @keyframes seatin{from{opacity:0;transform:scale(.7) translateY(8px)}}
-.seat .n{display:grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:8px;background:var(--lime);font-size:.85rem}
-.seat button{width:1.7rem;height:1.7rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:1rem;line-height:1;cursor:pointer}
-.seat button:hover{background:var(--tint)}
+.pick .n{display:grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:8px;background:var(--lime);font-size:.85rem}
+.pick button{width:1.7rem;height:1.7rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:1rem;line-height:1;cursor:pointer}
+.pick button:hover{background:var(--tint)}
 .team-sum{margin:.9rem 0 0;font-weight:600}
 .empty{color:var(--muted);font-weight:500}
 .go-btn{display:block;margin-top:1.2rem;text-align:center;background:var(--cobalt);color:#fff;font-weight:700;padding:1.05rem 1.5rem;border-radius:16px;transition:transform .25s var(--ease),background .25s}
@@ -383,3 +383,62 @@ article:hover .ph img,a:hover .ph img{scale:1.22}
   .js [data-reveal],.js .ph[data-reveal]{opacity:1}
   .progress{display:none}.ph img{translate:0 0}
 }
+
+/* ===== phones and tablets ===== */
+@media (max-width:600px){
+  .stabs{display:flex;width:100%;gap:.2rem;padding:.3rem}
+  .stabs button{flex:1 1 0;min-width:0;padding:.7rem .2rem;font-size:.84rem}
+  .modes button{font-size:.84rem;padding-inline:.6rem}
+  .hero h1{font-size:clamp(1.9rem,8.4vw,2.4rem)}
+  .big{font-size:clamp(1.55rem,7vw,2rem)}
+  .closing h2{font-size:1.5rem}
+  .where-in .btn-dark{width:100%;justify-content:center}
+  .actions .btn-dark,.actions .btn-out{flex:1 1 100%;justify-content:center}
+  .big-btn{width:100%;text-align:center}
+  .proof-grid a{padding:1.3rem}
+  .foot-base{flex-direction:column;align-items:flex-start}
+  .foot-base a{margin:0 1.2rem 0 0}
+}
+@media (max-width:380px){
+  .wrap{width:calc(100% - 2rem)}
+  .pill-nav{padding-left:1rem}
+  .logo img{height:38px}
+  .site-header{padding-inline:.75rem}
+  .builder{padding:1rem}
+  .tile-in{padding:1.4rem}
+  .window .sys{padding:1.2rem}
+}
+/* finger-sized targets on touch screens */
+@media (pointer:coarse){
+  .chip{min-height:44px;padding-inline:1.15rem}
+  .modes button,.stabs button{min-height:44px}
+  .pick{padding-block:.35rem}
+  .pick button{width:38px;height:38px;border-radius:10px;font-size:1.15rem}
+  .tl a{padding:.6rem 0}
+  .link,.more{display:inline-block;padding-block:.55rem}
+  .sub a{padding:.8rem .9rem}
+  .site-footer a{padding:.55rem 0}
+  .foot-base a{padding:.55rem 0}
+  .acc button{min-height:56px}
+  .navtoggle{width:48px;height:48px}
+  .mainnav li>a,.mainnav li>button{min-height:48px}
+}
+/* landscape phones: don't let the sticky menu eat the screen */
+@media (max-height:480px) and (orientation:landscape){
+  .site-header{position:relative}
+  .wp-block-template-part:has(>.site-header){position:relative;height:auto}
+  .hero{padding-top:2rem}
+  .mainnav{max-height:70vh;overflow:auto}
+}
+@media (pointer:coarse){.pick button{width:42px;height:42px}.foot-base a{padding:.8rem 0}.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:600px){
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem}
+  .modes button{min-height:48px;line-height:1.15;padding:.5rem .35rem;display:flex;align-items:center;justify-content:center;text-align:center}
+}
+
+@media (max-width:1000px){
+  .ph-tall{aspect-ratio:4/3;max-height:420px}
+  .t-ops .ph-top,.t-aug .ph-fill{aspect-ratio:16/7}
+  .t-build .ph-top{aspect-ratio:16/8}
+}
+@media (max-width:600px){.ph-tall{aspect-ratio:5/4}.t-ops .ph-top,.t-aug .ph-fill{aspect-ratio:5/3}.t-build .ph-top{aspect-ratio:5/3}}

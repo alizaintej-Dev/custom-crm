@@ -35,7 +35,7 @@
       seats.innerHTML = '';
       var keys = MODES[mode].roles.filter(function (r) { return sel[r]; });
       keys.forEach(function (r) {
-        var li = document.createElement('li'); li.className = 'seat';
+        var li = document.createElement('li'); li.className = 'pick';
         li.innerHTML = '<span class="n">' + sel[r] + '</span><span>' + r + '</span><button type="button" aria-label="One less ' + r + '">&minus;</button><button type="button" aria-label="One more ' + r + '">+</button>';
         var bt = li.querySelectorAll('button');
         bt[0].addEventListener('click', function () { sel[r]--; if (!sel[r]) delete sel[r]; renderChips(); renderSeats(); });
