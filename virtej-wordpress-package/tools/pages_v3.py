@@ -17,6 +17,13 @@ COUNTRY = {'/locations/usa/': 'United States', '/locations/canada/': 'Canada', '
            '/locations/uae/': 'UAE', '/locations/pakistan/': 'Pakistan', '/locations/australia/': 'Australia', '/locations/new-zealand/': 'New Zealand',
            '/de/softwareentwicklung-agentur/': 'Deutschland', '/nl/it-detachering/': 'Nederland', '/es/desarrollo-de-software-a-medida/': 'España'}
 ORDER = list(COUNTRY)
+LM = {'/locations/usa/': ('lm-usa', 'The Statue of Liberty'), '/locations/canada/': ('lm-canada', 'The CN Tower in Toronto'), '/locations/united-kingdom/': ('lm-uk', 'Big Ben in London'),
+      '/locations/malaysia/': ('lm-malaysia', 'The Petronas Towers in Kuala Lumpur'), '/locations/singapore/': ('lm-singapore', 'Marina Bay Sands in Singapore'), '/locations/uae/': ('lm-uae', 'The Burj Khalifa in Dubai'),
+      '/locations/pakistan/': ('lm-pakistan', 'The Mazar-e-Quaid in Karachi'), '/locations/australia/': ('lm-australia', 'The Sydney Opera House'), '/locations/new-zealand/': ('lm-nz', 'The Sky Tower in Auckland'),
+      '/de/softwareentwicklung-agentur/': ('lm-de', 'Das Brandenburger Tor in Berlin'), '/nl/it-detachering/': ('lm-nl', 'Grachtenhuizen in Amsterdam'), '/es/desarrollo-de-software-a-medida/': ('lm-es', 'La Sagrada Familia en Barcelona')}
+def lm_img(url, eager=False):
+    f, alt = LM[url]
+    return '<figure class="ph lc-ph"><img src="%s" alt="%s" width="800" height="600" loading="%s"></figure>' % (PH(f), esc(alt), 'eager' if eager else 'lazy')
 
 def lang_of(url): return {'/de/': 'de', '/nl/': 'nl', '/es/': 'es'}.get(url[:4], 'en')
 def closing(msg, L, lang):
@@ -39,7 +46,7 @@ def render_location(pg, site):
     if entity: rows.append(('doc', T['contract'], entity))
     if offices: rows.append(('pin', T['from_'], ' &amp; '.join(offices) if lang == 'en' else ' / '.join(offices)))
     if n_svc: rows.append(('layers', T['services'], str(n_svc)))
-    passport = '<div class="hc lc-pass"><span class="lc-kicker">%s</span><b class="lc-country"%s>%s</b><ul>%s</ul></div>' % (esc(T['market']), '' if lang == 'en' else ' lang="%s"' % lang, esc(country), ''.join('<li><span>%s</span><em>%s</em><b>%s</b></li>' % (ic(i), esc(a), b if i == 'pin' else esc(b)) for i, a, b in rows))
+    passport = '<div class="hc lc-pass">' + lm_img(url, True) + '<span class="lc-kicker">%s</span><b class="lc-country"%s>%s</b><ul>%s</ul></div>' % (esc(T['market']), '' if lang == 'en' else ' lang="%s"' % lang, esc(country), ''.join('<li><span>%s</span><em>%s</em><b>%s</b></li>' % (ic(i), esc(a), b if i == 'pin' else esc(b)) for i, a, b in rows))
     lede = ''.join('<p class="lead">%s</p>' % I(t) for st, t in intro[:1])
     out = ['<section class="hero page-hero sv-hero lc-hero" aria-labelledby="ph-h"><div class="wrap sv-hero-grid"><div class="sv-hero-copy">%s<h1 id="ph-h">%s</h1><p class="updated">%s: %s</p>%s<div class="actions"><a class="btn-dark" href="/contact/">%s</a></div></div><div class="sv-hero-vis sv-hero-art"><span class="sv-blob" aria-hidden="true"></span>%s<span class="lc-watermark" aria-hidden="true">%s</span></div></div></section>' % (cr, esc(pg['h1']), L['updated'], L.get('date', UPDATED), lede, esc(L['book']), passport, esc(country))]
     nav_items = [(re.sub(r'\s*\[[^\]]+\]', '', k), slug(re.sub(r'\s*\[[^\]]+\]', '', k))) for k in order if secs[k]]
