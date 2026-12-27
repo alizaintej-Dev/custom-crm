@@ -8,6 +8,8 @@ os.makedirs(OUT, exist_ok=True)
 import shutil
 shutil.rmtree(os.path.join(OUT, 'assets'), ignore_errors=True)
 shutil.copytree(os.path.join(THEME, 'assets'), os.path.join(OUT, 'assets'))
+import time
+VER = str(int(time.time()))
 css = open(os.path.join(THEME, 'assets/css/site.css')).read()
 def ff(fam, w, file): return '@font-face{font-family:"%s";font-weight:%s;font-display:swap;src:url(../fonts/%s) format("woff2")}\n' % (fam, w, file)
 css = ff('Unbounded', '200 900', 'unbounded.woff2') + ff('Hanken Grotesk', '100 900', 'hanken.woff2') + css
@@ -47,6 +49,6 @@ for u, f in files.items():
     doc = doc.replace('src="/wp-content/themes/virtej/assets/img/', 'src="assets/img/')
     doc = doc.replace('action="/wp-admin/admin-post.php"', 'action="#"')
     doc = re.sub(r'href="(/[^"#]*)(#[^"]*)?"', lambda m: 'href="%s%s"' % (route.get(m.group(1), '#'), m.group(2) or '') if m.group(1) in route else 'href="#"', doc)
-    out = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s | Virtej preview</title><meta name="claude:search" content="A multi-page website preview for Virtej Technologies, a software staffing and development company. Pages include a home page with a team builder, services, case studies, FAQ and contact. Light design with cobalt and lime accents, photography and scroll animations."><link rel="stylesheet" href="assets/css/preview.css"></head><body>%s<script src="assets/js/preview.js"></script></body></html>' % (t, doc)
+    out = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s | Virtej preview</title><meta name="claude:search" content="A multi-page website preview for Virtej Technologies, a software staffing and development company. Pages include a home page with a team builder, services, case studies, FAQ and contact. Light design with cobalt and lime accents, photography and scroll animations."><link rel="stylesheet" href="assets/css/preview.css?v=%s"></head><body>%s<script src="assets/js/preview.js?v=%s"></script></body></html>' % (t, VER, doc, VER)
     open(os.path.join(OUT, route[u]), 'w').write(out)
 print(len(files), 'pages ->', OUT)
