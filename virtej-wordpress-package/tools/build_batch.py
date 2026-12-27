@@ -8,6 +8,8 @@ from docparse import load
 import render as R
 from render import *
 import extra_pages as X
+import service_v2 as V2
+V2_PAGES = {'/staff-augmentation/': V2.render_staff_aug}
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 THEME = os.path.join(ROOT, 'virtej')
@@ -116,6 +118,8 @@ def build_loc_hub(p):
 
 def build_page(url):
     p = byurl[url]
+    if url in V2_PAGES:
+        return V2_PAGES[url](p, site)
     if 'extra' in p:
         return X.build(url, site)
     if p['kind'] == 'case':
@@ -294,7 +298,7 @@ GLOBAL_PH = [
     ('/about/', 'founding year'),
     ('/about/', 'portrait and LinkedIn link for the leadership card'),
     ('/contact/', 'reply time promise (for example, within one business day)'),
-    ('/contact/', 'the address that receives form emails (virtej_contact_to filter, or the WordPress admin email)'),
+    ('/contact/', 'Fluent Forms: build the contact form (see fluent-forms-contact-form.md) and put its ID in the [fluentform id="1"] shortcode on the Contact page'),
 ]
 
 def static_files():

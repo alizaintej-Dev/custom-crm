@@ -16,12 +16,13 @@ Everything for virtejtechnologies.com, built the same way as the Virtechion pack
 | `redirects.csv`, `redirects-rank-math.txt` | 301 redirects and how to import them |
 | `robots.txt.sample`, `llms.txt` | Crawler rules (including AI search crawlers) and a summary file for AI assistants |
 | `media-needed.txt` | Photos and files to replace or add |
+| `fluent-forms-contact-form.md` | Fields and settings for the Fluent Forms contact form |
 | `source/`, `tools/` | The content document and the scripts that built the pages, so later edits can be regenerated |
 
 ## Install order
 
 1. **Theme.** Upload and activate `virtej-theme.zip`.
-2. **Plugins.** Install Rank Math SEO. For email, install an SMTP plugin (WordPress's own mail often lands in spam). The contact form is built into the theme and needs no form plugin. It emails the WordPress admin address; change the address with the `virtej_contact_to` filter.
+2. **Plugins.** Install Rank Math SEO and Fluent Forms (as on Virtechion). For email, install an SMTP plugin (WordPress's own mail often lands in spam). Then build the contact form: the field list and settings are in `fluent-forms-contact-form.md`. The Contact page already holds the `[fluentform id="1"]` shortcode; change the ID if yours differs.
 3. **Import the pages, batch by batch.** Upload a batch zip, unzip it, open an SSH terminal in the WordPress folder and run:
    ```
    STATUS=draft bash virtej-batch-1-core/import/import-pages.sh

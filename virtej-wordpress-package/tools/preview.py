@@ -9,7 +9,7 @@ import shutil
 shutil.rmtree(os.path.join(OUT, 'assets'), ignore_errors=True)
 shutil.copytree(os.path.join(THEME, 'assets'), os.path.join(OUT, 'assets'))
 css = open(os.path.join(THEME, 'assets/css/site.css')).read()
-def ff(fam, w, file): return '@font-face{font-family:"%s";font-weight:%s;font-display:swap;src:url(fonts/%s) format("woff2")}\n' % (fam, w, file)
+def ff(fam, w, file): return '@font-face{font-family:"%s";font-weight:%s;font-display:swap;src:url(../fonts/%s) format("woff2")}\n' % (fam, w, file)
 css = ff('Unbounded', '200 900', 'unbounded.woff2') + ff('Hanken Grotesk', '100 900', 'hanken.woff2') + css
 open(os.path.join(OUT, 'assets/css/preview.css'), 'w').write(css)
 js = open(os.path.join(THEME, 'assets/js/site.js')).read().replace("'/contact/?need='", "'contact.html?need='")
@@ -27,6 +27,13 @@ _inv = json.load(open(os.path.join(ROOT, 'tools', 'inventory-state.json')))
 _posts = [r for rows in _inv.values() for r in rows if r[0].startswith('/resources/') and r[0] != '/resources/']
 def _cards(_m=None):
     return '<div class="cs-grid">' + ''.join('<a class="cs-card" href="%s"><span class="tag-line">Guide</span><h3>%s</h3><p>%s</p><span class="read">Read the guide</span></a>' % (r[0], r[3], r[2]) for r in _posts) + '</div>'
+FF = '''<div class="fluentform ff-default fluentform_wrapper_1"><form class="frm-fluent-form fluent_form_1" action="#" onsubmit="return false"><fieldset style="border:0;padding:0;margin:0">
+<div class="ff-t-container ff-column-container"><div class="ff-t-cell"><div class="ff-el-group"><div class="ff-el-input--label"><label>Name</label></div><div class="ff-el-input--content"><input class="ff-el-form-control" type="text"></div></div></div><div class="ff-t-cell"><div class="ff-el-group"><div class="ff-el-input--label"><label>Work email</label></div><div class="ff-el-input--content"><input class="ff-el-form-control" type="email"></div></div></div></div>
+<div class="ff-el-group"><div class="ff-el-input--label"><label>Company</label></div><div class="ff-el-input--content"><input class="ff-el-form-control" type="text"></div></div>
+<div class="ff-el-group"><div class="ff-el-input--label"><label>Country</label></div><div class="ff-el-input--content"><input class="ff-el-form-control" type="text"></div></div>
+<div class="ff-el-group"><div class="ff-el-input--label"><label>What do you need?</label></div><div class="ff-el-input--content"><select class="ff-el-form-control"><option>Add engineers</option><option>Build software</option></select></div></div>
+<div class="ff-el-group"><div class="ff-el-input--label"><label>Message</label></div><div class="ff-el-input--content"><textarea class="ff-el-form-control" rows="5"></textarea></div></div>
+<div class="ff_submit_btn_wrapper"><button type="submit" class="ff-btn ff-btn-submit">Send message</button></div></fieldset></form></div>'''
 route = {u: ('index.html' if u == '/' else u.strip('/').replace('/', '__') + '.html') for u in files}
 for u, f in files.items():
     body = open(f).read()
@@ -35,6 +42,7 @@ for u, f in files.items():
     doc = header + body + footer
     doc = re.sub(r'<!--.*?-->', '', doc, flags=re.S)
     doc = re.sub(r'\[virtej_posts[^\]]*\]', _cards, doc)
+    doc = re.sub(r'\[fluentform[^\]]*\]', lambda m: FF, doc)
     doc = doc.replace('src="/wp-content/themes/virtej/assets/img/', 'src="assets/img/')
     doc = doc.replace('action="/wp-admin/admin-post.php"', 'action="#"')
     doc = re.sub(r'href="(/[^"#]*)(#[^"]*)?"', lambda m: 'href="%s%s"' % (route.get(m.group(1), '#'), m.group(2) or '') if m.group(1) in route else 'href="#"', doc)

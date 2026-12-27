@@ -9,34 +9,9 @@
 
 <section class="sec contact-sec" aria-label="Contact form">
   <div class="wrap contact-grid">
-    <form class="cform" id="cform" method="post" action="/wp-admin/admin-post.php" novalidate>
-      <input type="hidden" name="action" value="virtej_contact">
-      <input type="hidden" name="ts" value="" data-ts>
-      <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-      <div class="notice ok" role="status" data-ok hidden>Thanks. Your message is on its way. We will reply with questions or a proposed plan.</div>
-      <div class="notice bad" role="alert" data-bad hidden>We could not send your message. Check the highlighted fields, or try again in a minute.</div>
-      <div class="row2">
-        <label>Name<input name="name" type="text" autocomplete="name" required></label>
-        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
-      </div>
-      <div class="row2">
-        <label>Company<input name="company" type="text" autocomplete="organization"></label>
-        <label>Country<input name="country" type="text" autocomplete="country-name"></label>
-      </div>
-      <label>What do you need?
-        <select name="need">
-          <option>Add engineers</option>
-          <option>Build software</option>
-          <option>White-label for my agency</option>
-          <option>Workplace monitoring</option>
-          <option>Inventory or complaint system</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label>Message<textarea name="message" rows="6" required></textarea></label>
-      <button class="send" type="submit">Send message</button>
-      <p class="form-note">We use your details only to reply to you. See our <a href="/privacy-policy/">privacy policy</a>.</p>
-    </form>
+    <div class="ct-formwrap">
+      [fluentform id="1"]
+    </div>
 
     <aside class="contact-side">
       <figure class="ph"><img src="/wp-content/themes/virtej/assets/img/photos/contact-call.jpg" alt="A video call between colleagues on a laptop" width="700" height="875" loading="lazy"></figure>

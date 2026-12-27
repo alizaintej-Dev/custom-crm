@@ -87,4 +87,4 @@ site-wide,sameAs profile links (LinkedIn and others) for the Organization schema
 /about/,founding year
 /about/,portrait and LinkedIn link for the leadership card
 /contact/,"reply time promise (for example, within one business day)"
-/contact/,"the address that receives form emails (virtej_contact_to filter, or the WordPress admin email)"
+/contact/,"Fluent Forms: build the contact form (see fluent-forms-contact-form.md) and put its ID in the [fluentform id=""1""] shortcode on the Contact page"
