@@ -964,3 +964,24 @@ a.lc-tile:hover{transform:translateY(-7px) rotate(-.5deg);border-color:var(--ink
 .lc-country{margin:.7rem 0 1rem!important;font-size:clamp(1.6rem,3vw,2.2rem)!important}
 .lc-watermark{display:none}
 @media (max-width:600px){.lc-card .lc-ph{aspect-ratio:16/10}}
+
+/* ===== wide mega menus with images ===== */
+.sub.mega{width:min(1180px,94vw)}
+.sub.mega-loc{width:min(1180px,94vw)}
+.mega .mi{display:flex;align-items:center;gap:.75rem;padding:.45rem .5rem;border-radius:14px}
+.mega .mi img{flex:none;width:48px;height:48px;border-radius:12px;object-fit:cover;transition:transform .3s var(--ease)}
+.mega .mi:hover img{transform:scale(1.08) rotate(-3deg)}
+.mega .mi span{line-height:1.25;font-weight:600;font-size:.94rem}
+.mega a.all{margin-top:.4rem}
+.loc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem}
+.mega .lt{position:relative;display:block;padding:0;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.mega .lt img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s var(--ease)}
+.mega .lt:hover img{transform:scale(1.08)}
+.mega .lt span{display:block;padding:.55rem .7rem;font-weight:700;font-size:.92rem}
+.mega .lt:hover{background:var(--tint);border-color:var(--ink)}
+.mega .loc-all{display:inline-block;margin:1rem 0 0 .2rem}
+@media (max-width:1000px){
+  .sub.mega,.sub.mega-loc{width:100%}
+  .loc-grid{grid-template-columns:1fr 1fr;gap:.6rem}
+  .mega .mi img{width:44px;height:44px}
+}
