@@ -46,7 +46,7 @@
       sum.className = 'team-sum' + (n ? '' : ' empty');
       sum.textContent = n ? n + (n === 1 ? ' person' : ' people') + ' on your ' + MODES[mode].label + '. We confirm the exact mix on a free call.' : 'Pick the roles you need above.';
       var q = keys.map(function (r) { return sel[r] + ' ' + r; }).join(', ');
-      go.href = '/contact-us/?need=' + encodeURIComponent(mode + ': ' + q);
+      go.href = '/contact/?need=' + encodeURIComponent(mode + ': ' + q);
     }
     function setMode(m) {
       mode = m; sel = {}; var s = MODES[m].start; Object.keys(s).forEach(function (k) { sel[k] = s[k]; });
@@ -56,6 +56,21 @@
     $$('[data-mode]', bd).forEach(function (t) { t.addEventListener('click', function () { setMode(t.dataset.mode); }); });
     setMode('augment');
   }
+
+  /* faq accordion */
+  $$('[data-acc] > li').forEach(function (li, _, all) {
+    $('button', li).addEventListener('click', function () {
+      var was = li.classList.contains('open');
+      all.forEach(function (x) { x.classList.remove('open'); $('button', x).setAttribute('aria-expanded', 'false'); });
+      if (!was) { li.classList.add('open'); $('button', li).setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  /* photo slots: show a soft placeholder if a photo file is missing */
+  $$('.ph img').forEach(function (img) {
+    var miss = function () { img.parentNode.classList.add('missing'); };
+    if (img.complete && !img.naturalWidth) miss(); else img.addEventListener('error', miss);
+  });
 
   /* systems tabs */
   $$('[data-sys]').forEach(function (t) {
