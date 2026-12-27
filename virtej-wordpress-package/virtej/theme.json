@@ -11,37 +11,37 @@
       "palette": [
         {
           "slug": "ink",
-          "color": "#0A0F2C",
+          "color": "#101114",
           "name": "Ink"
         },
         {
-          "slug": "deep",
-          "color": "#121A4A",
-          "name": "Deep"
+          "slug": "cobalt",
+          "color": "#2340FF",
+          "name": "Cobalt"
         },
         {
-          "slug": "ultramarine",
-          "color": "#3D4DFF",
-          "name": "Ultramarine"
+          "slug": "tint",
+          "color": "#DEE3FF",
+          "name": "Tint"
         },
         {
-          "slug": "signal",
-          "color": "#FFB224",
-          "name": "Signal"
-        },
-        {
-          "slug": "mist",
-          "color": "#EEF0F8",
-          "name": "Mist"
+          "slug": "lime",
+          "color": "#D4FF3F",
+          "name": "Lime"
         },
         {
           "slug": "paper",
-          "color": "#FAFAFD",
+          "color": "#F4F5F7",
           "name": "Paper"
         },
         {
+          "slug": "white",
+          "color": "#FFFFFF",
+          "name": "White"
+        },
+        {
           "slug": "muted",
-          "color": "#5A6182",
+          "color": "#5E6370",
           "name": "Muted"
         }
       ],
@@ -50,33 +50,33 @@
     "typography": {
       "fontFamilies": [
         {
-          "fontFamily": "\"Bricolage Grotesque\", system-ui, sans-serif",
+          "fontFamily": "\"Unbounded\", system-ui, sans-serif",
           "slug": "display",
-          "name": "Bricolage Grotesque",
+          "name": "Unbounded",
           "fontFace": [
             {
-              "fontFamily": "Bricolage Grotesque",
+              "fontFamily": "Unbounded",
               "fontStyle": "normal",
-              "fontWeight": "200 800",
+              "fontWeight": "200 900",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/bricolage.woff2"
+                "file:./assets/fonts/unbounded.woff2"
               ]
             }
           ]
         },
         {
-          "fontFamily": "\"Instrument Sans\", system-ui, sans-serif",
+          "fontFamily": "\"Hanken Grotesk\", system-ui, sans-serif",
           "slug": "body",
-          "name": "Instrument Sans",
+          "name": "Hanken Grotesk",
           "fontFace": [
             {
-              "fontFamily": "Instrument Sans",
+              "fontFamily": "Hanken Grotesk",
               "fontStyle": "normal",
-              "fontWeight": "400 700",
+              "fontWeight": "100 900",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/instrument.woff2"
+                "file:./assets/fonts/hanken.woff2"
               ]
             }
           ]
