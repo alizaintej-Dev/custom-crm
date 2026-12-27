@@ -26,7 +26,8 @@ import json
 _inv = json.load(open(os.path.join(ROOT, 'tools', 'inventory-state.json')))
 _posts = [r for rows in _inv.values() for r in rows if r[0].startswith('/resources/') and r[0] != '/resources/']
 def _cards(_m=None):
-    return '<div class="cs-grid">' + ''.join('<a class="cs-card" href="%s"><span class="tag-line">Guide</span><h3>%s</h3><p>%s</p><span class="read">Read the guide</span></a>' % (r[0], r[3], r[2]) for r in _posts) + '</div>'
+    cat = {'/resources/what-is-staff-augmentation/': ('staff-augmentation', 'Staff augmentation'), '/resources/how-to-run-a-workplace-monitoring-pilot/': ('workplace-monitoring', 'Workplace monitoring'), '/resources/how-to-choose-a-white-label-development-partner/': ('white-label', 'White-label')}
+    return '<div class="rs-grid">' + ''.join('<a class="rs-card%s cat-%s" href="%s"><span class="rs-cat">%s</span><h3>%s</h3><p>%s</p><span class="read">Read the guide</span></a>' % (' rs-feature' if i == 0 else '', cat[r[0]][0], r[0], cat[r[0]][1], r[3], r[2]) for i, r in enumerate(_posts)) + '</div>'
 FF = '''<div class="fluentform ff-default fluentform_wrapper_1"><form class="frm-fluent-form fluent_form_1" action="#" onsubmit="return false"><fieldset style="border:0;padding:0;margin:0">
 <div class="ff-t-container ff-column-container"><div class="ff-t-cell"><div class="ff-el-group"><div class="ff-el-input--label"><label>Name</label></div><div class="ff-el-input--content"><input class="ff-el-form-control" type="text"></div></div></div><div class="ff-t-cell"><div class="ff-el-group"><div class="ff-el-input--label"><label>Work email</label></div><div class="ff-el-input--content"><input class="ff-el-form-control" type="email"></div></div></div></div>
 <div class="ff-el-group"><div class="ff-el-input--label"><label>Company</label></div><div class="ff-el-input--content"><input class="ff-el-form-control" type="text"></div></div>

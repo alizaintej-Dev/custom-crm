@@ -31,6 +31,9 @@ def sections(paras):
             cur = {'kind': t.split(':')[0].split(' ')[0].lower(), 'name': t.split(':', 1)[1].strip() if ':' in t else t, 'blocks': []}
             pages.append(cur)
             continue
+        if st == 'Heading2' and cur is not None and not t.startswith('H1:'):
+            cur = None  # e.g. 'OUTLINES FOR POSTS 4 TO 9' ends the previous post
+            continue
         if cur is not None:
             cur['blocks'].append((st, t))
     return pages

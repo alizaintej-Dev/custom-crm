@@ -60,20 +60,23 @@ add_filter('language_attributes', function ($out) {
     return $out;
 });
 
-/* [virtej_posts count="12"]: lists the newest posts as cards. Used on the Resources page. */
+/* [virtej_posts count="12"]: lists the newest posts as cards, the first one larger. Used on the Resources page. */
 add_shortcode('virtej_posts', function ($atts) {
     $a = shortcode_atts(array('count' => 12), $atts);
     $q = new WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => (int) $a['count'], 'ignore_sticky_posts' => true));
     ob_start();
     if ($q->have_posts()) {
-        echo '<div class="cs-grid">';
+        echo '<div class="rs-grid">';
+        $n = 0;
         while ($q->have_posts()) {
             $q->the_post();
             $cats = get_the_category();
+            $cat = $cats ? $cats[0] : null;
             $desc = get_post_meta(get_the_ID(), 'rank_math_description', true);
             if (!$desc) { $desc = wp_trim_words(get_the_excerpt(), 28); }
-            printf('<a class="cs-card" href="%s"><span class="tag-line">%s</span><h3>%s</h3><p>%s</p><span class="read">Read the guide</span></a>',
-                esc_url(get_permalink()), esc_html($cats ? $cats[0]->name : 'Guide'), esc_html(get_the_title()), esc_html($desc));
+            printf('<a class="rs-card%s cat-%s" href="%s"><span class="rs-cat">%s</span><h3>%s</h3><p>%s</p><span class="read">Read the guide</span></a>',
+                $n === 0 ? ' rs-feature' : '', esc_attr($cat ? $cat->slug : 'guide'), esc_url(get_permalink()), esc_html($cat ? $cat->name : 'Guide'), esc_html(get_the_title()), esc_html($desc));
+            $n++;
         }
         echo '</div>';
     } else {

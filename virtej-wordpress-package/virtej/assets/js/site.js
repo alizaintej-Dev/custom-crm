@@ -59,7 +59,7 @@
 
 
   /* on-page navigation highlights the section you are reading */
-  var navLinks = $$('.doc-nav a');
+  var navLinks = $$('.doc-nav a, .ar-toc a');
   if (navLinks.length && 'IntersectionObserver' in window) {
     var map = {}; navLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
     var spy = new IntersectionObserver(function (es) {
@@ -119,14 +119,14 @@
   var groups = [
     ['.proof-grid > a', 0.1], ['.bento > .tile', 0.12], ['.who-grid > article', 0.1], ['.steps > li', 0.12], ['.acc > li', 0.08],
     ['.big', 0], ['.sec-lead', 0.1], ['.stabs', 0.15], ['.window', 0.2], ['.where-in > *', 0.12], ['.closing-in > *', 0.12],
-    ['.seat .ph', 0], ['.hero-photo .ph', 0.1], ['.belief-grid > article', 0.1], ['.office-grid > article', 0.1], ['.svc-group', 0], ['.prog-grid > a', 0.12], ['.leader', 0], ['.cform', 0], ['.contact-side > *', 0.12], ['.split > div', 0.1], ['.doc-head', 0], ['.doc-body > *', 0.08], ['.cs-card', 0.1], ['.facts-bar > div', 0.1], ['.sv-persona', 0.12], ['.sv-bento > li', 0.08], ['.sv-steps > li', 0.14], ['.sv-diagram', 0], ['.sv-notfit', 0], ['.sv-sign', 0.15], ['.sv-band-text', 0], ['.sv-hero-vis', 0.3]
+    ['.seat .ph', 0], ['.hero-photo .ph', 0.1], ['.belief-grid > article', 0.1], ['.office-grid > article', 0.1], ['.svc-group', 0], ['.prog-grid > a', 0.12], ['.leader', 0], ['.cform', 0], ['.contact-side > *', 0.12], ['.split > div', 0.1], ['.doc-head', 0], ['.doc-body > *', 0.08], ['.cs-card', 0.1], ['.facts-bar > div', 0.1], ['.sv-persona', 0.12], ['.sv-bento > li', 0.08], ['.sv-steps > li', 0.14], ['.sv-diagram', 0], ['.sv-notfit', 0], ['.sv-sign', 0.15], ['.sv-band-text', 0], ['.sv-hero-vis', 0.3], ['.lc-tile', 0.1], ['.lc-info > article', 0.12], ['.lc-card', 0.07], ['.lc-stats > li', 0.1], ['.ar-step', 0], ['.ar-checks li', 0.08], ['.ar-take', 0], ['.ar-vs-col', 0.12], ['.ar-warn', 0], ['.ar-ask li', 0.08], ['.cs2-cards > li', 0.14], ['.cs2-facts > li', 0.1], ['.rs-card', 0.1]
   ];
   var revealEls = [];
   groups.forEach(function (g) {
     $$(g[0]).forEach(function (el, i) { el.setAttribute('data-reveal', ''); el.style.setProperty('--d', (i * g[1]).toFixed(2) + 's'); revealEls.push(el); });
   });
   /* photos inside tiles/cards reveal with their card */
-  $$('.tile .ph, .who-grid .ph, .svc-group .ph, .split .ph, .contact-side .ph, .sv-feature, .sv-faq-side .ph').forEach(function (el) { el.setAttribute('data-reveal', ''); revealEls.push(el); });
+  $$('.tile .ph, .who-grid .ph, .svc-group .ph, .split .ph, .contact-side .ph, .sv-feature, .sv-faq-side .ph, .ar-photo, .cs2-ph, .cs-card.has-ph .ph').forEach(function (el) { el.setAttribute('data-reveal', ''); revealEls.push(el); });
   if (reduce || !('IntersectionObserver' in window)) revealEls.forEach(function (e) { e.classList.add('in'); });
   else {
     var rio = new IntersectionObserver(function (es) {

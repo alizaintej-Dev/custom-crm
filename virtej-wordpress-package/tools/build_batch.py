@@ -10,6 +10,7 @@ from render import *
 import extra_pages as X
 import service_v2 as V2
 import service_generic as SG
+import pages_v3 as P3
 V2_PAGES = {'/staff-augmentation/': V2.render_staff_aug}
 for _u in SG.CFG: V2_PAGES[_u] = SG.render_service
 
@@ -93,7 +94,8 @@ def build_case_hub(p):
         svc = re.search(r'Service:\s*(.*?)\s+The (?:need|problem)\.', raw).group(1)
         need = re.search(r'The (?:need|problem)\.\s*(.*?)\s+What we did\.', raw).group(1)
         u = c['meta']['url']
-        cards.append('<a class="cs-card" href="%s"><span class="tag-line">%s</span><h3>%s</h3><p>%s</p><span class="read">Read the case study</span></a>' % (u, inline(ind, site, url), esc(h1), esc(need)))
+        ph, pa = P3.CS_PHOTO[u]
+        cards.append('<a class="cs-card has-ph" href="%s"><figure class="ph"><img src="%s" alt="%s" width="760" height="608" loading="lazy"></figure><span class="tag-line">%s</span><h3>%s</h3><p>%s</p><span class="read">Read the case study</span></a>' % (u, P3.PH(ph), esc(pa), inline(ind, site, url), esc(h1), esc(need)))
         items.append({'@type': 'ListItem', 'position': i + 1, 'name': h1, 'url': SITE + u})
     hero = '<section class="hero page-hero doc-hero" aria-labelledby="ph-h"><div class="wrap hero-inner">%s<h1 id="ph-h">%s</h1><p class="updated">Last updated: %s</p>%s</div></section>' % (
         cr, esc(p['h1']), UPDATED, ''.join('<p class="lead">%s</p>' % inline(t, site, url) for t in intro))
@@ -107,19 +109,36 @@ def build_loc_hub(p):
     paras = [t for st, t in p['rest']]
     langs = {'/de/': ('Deutsch', 'Deutschland'), '/nl/': ('Nederlands', 'Nederland'), '/es/': ('Español', 'España')}
     cards, items = [], []
-    locs = [q for q in pages if q['meta'] and q['meta']['url'].startswith(('/locations/', '/de/', '/nl/', '/es/')) and q['meta']['url'] != '/locations/']
+    locs = [q for q in pages if q['meta'] and q['meta']['url'] in P3.COUNTRY]
     for i, q in enumerate(locs):
-        u = q['meta']['url']; lg, nm = langs.get(u[:4], ('English', name_short(q['name'])))
+        u = q['meta']['url']; lg, nm = langs.get(u[:4], ('English', P3.COUNTRY[u]))
         lang_attr = ' lang="%s"' % u[1:3] if u[:4] in langs else ''
-        cards.append('<a class="cs-card" href="%s"%s><span class="tag-line">%s</span><h3>%s</h3><p>%s</p><span class="read">See the page</span></a>' % (u, lang_attr, lg, esc(nm), esc(q['h1'])))
+        cards.append('<a class="lc-card" href="%s"%s><span class="lc-lang">%s</span><b>%s</b><p>%s</p><span class="lc-go" aria-hidden="true">&rarr;</span></a>' % (u, lang_attr, lg, esc(nm), esc(q['h1'])))
         items.append({'@type': 'ListItem', 'position': i + 1, 'name': nm, 'url': SITE + u})
-    hero = '<section class="hero page-hero doc-hero" aria-labelledby="ph-h"><div class="wrap hero-inner">%s<h1 id="ph-h">%s</h1><p class="updated">Last updated: %s</p><p class="lead">%s</p></div></section>' % (cr, esc(p['h1']), UPDATED, inline(paras[0], site, url))
-    body = '<section class="sec" aria-label="Markets"><div class="wrap"><div class="cs-grid">%s</div></div></section>' % ''.join(cards)
+    stats = '<ul class="lc-stats"><li><b>12</b><span>markets served</span></li><li><b>2</b><span>delivery offices: Karachi and Kuala Lumpur</span></li><li><b>3</b><span>languages: English, German, Dutch and Spanish</span></li></ul>'
+    hero =     hero = '<section class="hero page-hero doc-hero" aria-labelledby="ph-h"><div class="wrap hero-inner">%s<h1 id="ph-h">%s</h1><p class="updated">Last updated: %s</p><p class="lead">%s</p>%s</div></section>' % (cr, esc(p['h1']), UPDATED, inline(paras[0], site, url), stats)
+    body = '<section class="sec" aria-label="Markets"><div class="wrap"><div class="lc-grid">%s</div></div></section>' % ''.join(cards)
     closing = '<section class="closing" aria-labelledby="c-h"><div class="marquee" aria-hidden="true"><div>%s</div></div><div class="wrap closing-in"><div><h2 id="c-h">Not on the list?</h2><p>Tell us where you are. We will tell you how we would work with you.</p></div><a class="big-btn" href="/contact/">Book a call</a></div></section>' % ''.join("<span>Wherever you are</span>" for _ in range(4))
     return wrap_main(hero + body + closing, [bc, entity(url, 'CollectionPage', 'Locations', {'mainEntity': {'@type': 'ItemList', 'itemListElement': items}})], 'doc')
 
+def case_fields(p):
+    raw = re.sub(r'^.*?(?=Industry:)', '', p['cs_raw'].replace('\n', ' '), flags=re.S)
+    f = R.CS_FIELDS.search(raw); d = f.groupdict()
+    mh = re.match(r'^(.*?)\s+Industry:', p['cs_raw'].replace('\n', ' '))
+    tail = d['res']; cta = None
+    cm = re.search(r'\s*(\[[^\]]+\])\s*→\s*(\S+)\s*$', tail)
+    if cm: cta = (cm.group(1).strip('[]'), cm.group(2)); tail = tail[:cm.start()]
+    need_title = 'The need' if re.search(r'The need\.', raw) else 'The problem'
+    return dict(h1=mh.group(1).strip(), industry=d['industry'], loc=d['loc'], svc=d['svc'], need=d['need'], did=d['did'], res=tail.strip(), cta=cta, need_title=need_title)
+
 def build_page(url):
     p = byurl[url]
+    if p['kind'] == 'case':
+        return P3.render_case_v3(p, site, case_fields(p))
+    if p['kind'] == 'post':
+        return P3.render_post(p, site)
+    if url in P3.COUNTRY:
+        return P3.render_location(p, site)
     if url in V2_PAGES:
         return V2_PAGES[url](p, site)
     if 'extra' in p:

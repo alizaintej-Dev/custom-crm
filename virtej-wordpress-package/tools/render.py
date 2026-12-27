@@ -56,7 +56,7 @@ def is_todo(s):
     letters = [c for c in s if c.isalpha()]
     if not letters: return False
     up = sum(c.isupper() for c in letters) / len(letters)
-    return up > .6 or s.split(' ')[0].strip('.,:').upper() in TODO_WORDS
+    return up > .6 or s.split(' ')[0].strip('.,:') in TODO_WORDS
 
 ARROW = re.compile(r'(?:\[([^\]]{2,80})\]|((?:See|Read|Learn|Visit|Talk|Book|Tell)[^→.\[\]]{2,80}?))\s*→\s*(/[^\s<]*)')
 
