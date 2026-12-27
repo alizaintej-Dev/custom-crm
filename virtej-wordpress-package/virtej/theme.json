@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "46rem", "wideSize": "1280px" },
+    "color": {
+      "palette": [
+        { "slug": "navy",   "color": "#050B3B", "name": "Navy" },
+        { "slug": "night",  "color": "#02061F", "name": "Night" },
+        { "slug": "blue",   "color": "#2447F5", "name": "Blue" },
+        { "slug": "sky",    "color": "#5C8DFF", "name": "Sky" },
+        { "slug": "mist",   "color": "#EEF2F8", "name": "Mist" },
+        { "slug": "paper",  "color": "#FFFFFF", "name": "Paper" },
+        { "slug": "ink",    "color": "#0B1233", "name": "Ink" },
+        { "slug": "muted",  "color": "#5B6486", "name": "Muted" }
+      ],
+      "gradients": [
+        { "slug": "brand", "name": "Blue to navy", "gradient": "linear-gradient(135deg,#2447F5,#0A1470)" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "slug": "jakarta",
+          "name": "Plus Jakarta Sans",
+          "fontFace": [
+            { "fontFamily": "Plus Jakarta Sans", "fontStyle": "normal", "fontWeight": "200 800", "fontDisplay": "swap", "src": ["file:./assets/fonts/plus-jakarta-sans-latin.woff2"] },
+            { "fontFamily": "Plus Jakarta Sans", "fontStyle": "normal", "fontWeight": "200 800", "fontDisplay": "swap", "src": ["file:./assets/fonts/plus-jakarta-sans-latin-ext.woff2"] }
+          ]
+        }
+      ],
+      "fluid": true
+    }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--paper)", "text": "var(--wp--preset--color--ink)" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--jakarta)", "fontSize": "1.0625rem", "lineHeight": "1.6" }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
+}
