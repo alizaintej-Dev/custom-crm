@@ -1,4 +1,4 @@
-:root{--ink:#101114;--cobalt:#2340FF;--tint:#DEE3FF;--lime:#D4FF3F;--paper:#F4F5F7;--white:#fff;--muted:#5E6370;--line:#D9DCE3;--wrap:1240px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--ink:#101114;--cobalt:#2314D0;--sky:#4CA5DB;--tint:#DCE9FA;--lime:#D4FF3F;--paper:#F4F5F7;--white:#fff;--muted:#5E6370;--line:#D9DCE3;--wrap:1240px;--ease:cubic-bezier(.2,.7,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;overflow-x:clip;font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:1.0625rem;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -16,7 +16,7 @@ p{margin:0 0 1rem}ul,ol{list-style:none;margin:0;padding:0}
 .wp-block-template-part:has(>.site-header){position:sticky;top:0;z-index:60;height:0}
 .site-header{position:sticky;top:0;z-index:60;padding:14px 1.5rem 0;pointer-events:none;height:0}
 .pill-nav{pointer-events:auto;width:min(1100px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:.55rem .6rem .55rem 1.5rem;box-shadow:0 14px 40px -22px rgba(16,17,20,.35)}
-.logo img{width:130px}
+.logo img{height:46px;width:auto}
 .mainnav{display:flex;align-items:center;gap:1.4rem}
 .mainnav ul{display:flex;gap:.2rem;align-items:center}
 .mainnav li>a,.mainnav li>button{display:block;font:600 .95rem/1 "Hanken Grotesk",sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;padding:.7rem 1rem;border-radius:99px;transition:background .2s}
@@ -66,7 +66,7 @@ p{margin:0 0 1rem}ul,ol{list-style:none;margin:0;padding:0}
 .team-sum{margin:.9rem 0 0;font-weight:600}
 .empty{color:var(--muted);font-weight:500}
 .go-btn{display:block;margin-top:1.2rem;text-align:center;background:var(--cobalt);color:#fff;font-weight:700;padding:1.05rem 1.5rem;border-radius:16px;transition:transform .25s var(--ease),background .25s}
-.go-btn:hover{transform:translateY(-3px);background:#1a2fd1}
+.go-btn:hover{transform:translateY(-3px);background:#190fa8}
 
 /* sections */
 .sec{padding-block:6.5rem}
@@ -162,7 +162,7 @@ p{margin:0 0 1rem}ul,ol{list-style:none;margin:0;padding:0}
 /* footer */
 .site-footer{background:var(--ink);color:#b6bac6;padding-top:5rem;font-size:.97rem}
 .foot-grid{display:grid;grid-template-columns:1.3fr .8fr .8fr 1.5fr;gap:3rem;padding-bottom:3.5rem}
-.foot-brand img{width:150px}.foot-brand p{margin-top:1.2rem;max-width:26ch}.hours{color:#fff;font-weight:700}
+.foot-brand img{height:52px;width:auto}.foot-brand p{margin-top:1.2rem;max-width:26ch}.hours{color:#fff;font-weight:700}
 .site-footer h2{font:700 .95rem "Hanken Grotesk";color:#fff;margin-bottom:1.2rem;letter-spacing:0}
 .site-footer a{display:block;padding:.3rem 0;transition:color .2s}.site-footer a:hover{color:var(--lime)}
 .site-footer address{font-style:normal;margin-bottom:1.2rem;line-height:1.5}.site-footer address b{color:#fff}

@@ -16,13 +16,18 @@
         },
         {
           "slug": "cobalt",
-          "color": "#2340FF",
+          "color": "#2314D0",
           "name": "Cobalt"
         },
         {
           "slug": "tint",
-          "color": "#DEE3FF",
+          "color": "#DCE9FA",
           "name": "Tint"
+        },
+        {
+          "slug": "sky",
+          "color": "#4CA5DB",
+          "name": "Sky"
         },
         {
           "slug": "lime",
