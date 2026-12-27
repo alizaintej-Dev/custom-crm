@@ -1,0 +1,90 @@
+page,placeholder (fill in or remove the line)
+/faq/,Add a “from” range for seats here if you decide to publish one
+/faq/,Confirm replacement terms before publishing
+/case-studies/,Add industry
+/case-studies/fintech-engineering-team/,"Add result: for example, time to fill the seats, or how long the engagement has run, only if you can confirm it"
+/case-studies/oracle-developers-relocation/,Confirm you are happy to describe these without names
+/case-studies/oracle-developers-relocation/,Add result
+/case-studies/inventory-portal/,Add industry
+/case-studies/inventory-portal/,Add result
+/case-studies/agent-banking-mobile/,Add result
+/case-studies/food-and-beverage-software/,Add a line on what it covers
+/case-studies/food-and-beverage-software/,Add result
+/case-studies/white-label-shopify-build/,White-label development
+/case-studies/white-label-shopify-build/,Add result
+/staff-augmentation/,Confirm and add other stacks
+/staff-augmentation/,Confirm notice period for releasing a seat
+/staff-augmentation/,Confirm the shift policy for us hours
+/staff-augmentation/,Add a “from” range if you decide to publish one
+/staff-augmentation/,Confirm a realistic range before publishing; do not publish a number you cannot meet
+/hire-dedicated-developers/,Confirm notice terms
+/hire-dedicated-developers/,"Confirm and add: PHP, React, Python, Node, mobile"
+/offshore-development/,Confirm cadence
+/white-label-development/,"Confirm: SEO, PPC and content production. Keep this line only if you will deliver them"
+/white-label-development/,Confirm exact payment terms
+/custom-software-development/,Confirm policy
+/web-and-mobile-app-development/,"Confirm stacks: native, flutter, react native"
+/web-and-mobile-app-development/,White-label development
+/web-and-mobile-app-development/,Confirm
+/tech-placement/,Confirm list
+/tech-placement/,"Confirm the fee model for placement, which differs from staff augmentation seats"
+/inventory-management-system/,Confirm feature list
+/inventory-management-system/,Confirm
+/complaint-management-system/,Confirm feature list
+/complaint-management-system/,Confirm integration options
+/workplace-monitoring/,Confirm: Pakistan and Malaysia (through partners) now; US through Virtechion later
+/workplace-monitoring/ai-assisted-monitoring/,Confirm the list you can deliver
+/workplace-monitoring/manual-monitoring/,Confirm remote and on-site options
+/workplace-monitoring/privacy-and-compliance/,Confirm default period
+/workplace-monitoring/privacy-and-compliance/,Have a lawyer review this page before publishing
+/workplace-monitoring/privacy-and-compliance/,"Confirm. If you do not, say so plainly. If you do, state that it is optional and subject to local biometric law"
+/startup-clinic/,Confirm markets
+/startup-clinic/,Confirm what this includes
+/startup-clinic/,Confirm: describe the network only in words you can stand behind
+/startup-clinic/,Confirm length and price
+/startup-clinic/,Confirm how many founders and which outcomes you can state. the old site claims “idea to funded company”. do not publish that line without a number and permission from the founders
+/startup-clinic/,Confirm. State the answer clearly. Founders will ask before anything else
+/startup-clinic/,Add price or a range
+/startup-clinic/,Confirm
+/outsourcing-ninja/,"Confirm how to present this: as a virtej service, or as a separate brand with its own name and logo. the copy below treats it as a virtej service"
+/outsourcing-ninja/,Confirm and keep only what you deliver today
+/outsourcing-ninja/,Confirm target client types
+/outsourcing-ninja/,Confirm length
+/outsourcing-ninja/,Confirm reporting cadence
+/outsourcing-ninja/,Confirm locations and hours
+/outsourcing-ninja/,"Confirm the pricing model, for example per task, per hour or monthly"
+/outsourcing-ninja/,Add access and data-handling rules you can stand behind
+/locations/usa/,White-label development
+/locations/usa/,"Confirm the shift policy for us east, central and west"
+/locations/canada/,White-label development
+/locations/united-kingdom/,White-label development
+/locations/united-kingdom/,Confirm contract entity for uk
+/locations/singapore/,Confirm contract entity and any local registration
+/locations/uae/,Confirm if you want to offer this in the uae now
+/locations/uae/,Confirm uae presence and any licence; do not imply a dubai office
+/locations/pakistan/,Confirm what you can say. Placements in Malaysian banking and a consultancy for a government bank in Malaysia are on file. Add Pakistani bank work only if it exists
+/locations/australia/,White-label development
+/locations/australia/,Confirm which office leads au delivery
+/locations/new-zealand/,White-label development
+/de/softwareentwicklung-agentur/,Dsgvo: auftragsverarbeitungsvertrag und vertragspartei für deutsche kunden prüfen lassen
+/nl/it-detachering/,Laat de contractpartij en de regels voor grensoverschrijdende detachering door een nederlandse adviseur controleren voor publicatie
+/es/desarrollo-de-software-a-medida/,Revisar la parte contratante y el encargo de tratamiento de datos (rgpd) para clientes españoles
+/resources/what-is-staff-augmentation/,Date
+/resources/how-to-run-a-workplace-monitoring-pilot/,Date
+/resources/how-to-run-a-workplace-monitoring-pilot/,Set a range you are comfortable with before publishing
+/resources/how-to-choose-a-white-label-development-partner/,Date
+/resources/how-to-choose-a-white-label-development-partner/,White-label development
+/privacy-policy/,Legal: list the providers you actually use
+/privacy-policy/,Legal: add the safeguards you use for transfers
+/privacy-policy/,Legal: set the retention period
+/privacy-policy/,Legal: confirm the rights and the legal basis for each country you serve
+/privacy-policy/,Public email: add the privacy contact address
+/terms/,Legal: confirm wording
+/terms/,Legal: state the governing law and courts for website use
+site-wide,"public email address (footer, Contact page, schema)"
+site-wide,"public phone number (footer, Contact page, schema)"
+site-wide,sameAs profile links (LinkedIn and others) for the Organization schema
+/about/,founding year
+/about/,portrait and LinkedIn link for the leadership card
+/contact/,"reply time promise (for example, within one business day)"
+/contact/,"the address that receives form emails (virtej_contact_to filter, or the WordPress admin email)"

@@ -1,0 +1,3 @@
+Photos in assets/img/photos are free stock images from Pexels (commercial use, no credit needed). Replace with real team and office photos when you have them: keep the same file names and the theme picks them up.
+Add a portrait for the founder on the About page.
+Upload the logo as the Rank Math / site logo so the Organization schema can use it.

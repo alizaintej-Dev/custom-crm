@@ -1,0 +1,3 @@
+Rank Math, Redirections, Import: choose CSV and use redirects.csv (source, destination, type 301).
+Test every line one by one. No redirect may point at another redirect.
+Add any other old URLs you find in Google Search Console, Coverage report.

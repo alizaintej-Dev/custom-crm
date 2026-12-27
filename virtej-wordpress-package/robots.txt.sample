@@ -1,0 +1,17 @@
+# Sample robots.txt for virtejtechnologies.com. Edit under Rank Math, General Settings, Edit robots.txt.
+User-agent: *
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+# AI search crawlers the owner wants to be cited by
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://virtejtechnologies.com/sitemap_index.xml

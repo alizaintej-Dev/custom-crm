@@ -80,6 +80,17 @@
     $$('[required]', form).forEach(function (f) { f.addEventListener('input', function () { f.setAttribute('aria-invalid', 'false'); }); });
   }
 
+
+  /* on-page navigation highlights the section you are reading */
+  var navLinks = $$('.doc-nav a');
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    var map = {}; navLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && map[e.target.id]) { navLinks.forEach(function (x) { x.classList.remove('on'); }); map[e.target.id].classList.add('on'); map[e.target.id].scrollIntoView({ block: 'nearest', inline: 'center' }); } });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
   /* faq accordion */
   $$('[data-acc] > li').forEach(function (li, _, all) {
     $('button', li).addEventListener('click', function () {
@@ -131,7 +142,7 @@
   var groups = [
     ['.proof-grid > a', 0.1], ['.bento > .tile', 0.12], ['.who-grid > article', 0.1], ['.steps > li', 0.12], ['.acc > li', 0.08],
     ['.big', 0], ['.sec-lead', 0.1], ['.stabs', 0.15], ['.window', 0.2], ['.where-in > *', 0.12], ['.closing-in > *', 0.12],
-    ['.seat .ph', 0], ['.hero-photo .ph', 0.1], ['.belief-grid > article', 0.1], ['.office-grid > article', 0.1], ['.svc-group', 0], ['.prog-grid > a', 0.12], ['.leader', 0], ['.cform', 0], ['.contact-side > *', 0.12], ['.split > div', 0.1]
+    ['.seat .ph', 0], ['.hero-photo .ph', 0.1], ['.belief-grid > article', 0.1], ['.office-grid > article', 0.1], ['.svc-group', 0], ['.prog-grid > a', 0.12], ['.leader', 0], ['.cform', 0], ['.contact-side > *', 0.12], ['.split > div', 0.1], ['.doc-head', 0], ['.doc-body > *', 0.08], ['.cs-card', 0.1], ['.facts-bar > div', 0.1]
   ];
   var revealEls = [];
   groups.forEach(function (g) {
