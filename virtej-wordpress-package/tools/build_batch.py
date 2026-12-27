@@ -113,7 +113,7 @@ def build_loc_hub(p):
     for i, q in enumerate(locs):
         u = q['meta']['url']; lg, nm = langs.get(u[:4], ('English', P3.COUNTRY[u]))
         lang_attr = ' lang="%s"' % u[1:3] if u[:4] in langs else ''
-        cards.append('<a class="lc-card"%s href="%s">%s<span class="lc-body"><span class="lc-lang">%s</span><b>%s</b><p>%s</p></span><span class="lc-go" aria-hidden="true">&rarr;</span></a>' % (lang_attr, u, P3.lm_img(u), lg, esc(nm), esc(q['h1'])))
+        cards.append('<a class="lc-card"%s href="%s">%s<span class="lc-lang">%s</span><span class="lc-body"><b>%s</b><p>%s</p></span><span class="lc-go" aria-hidden="true">&rarr;</span></a>' % (lang_attr, u, P3.lm_img(u), lg, esc(nm), esc(q['h1'])))
         items.append({'@type': 'ListItem', 'position': i + 1, 'name': nm, 'url': SITE + u})
     stats = '<ul class="lc-stats"><li><b>12</b><span>markets served</span></li><li><b>2</b><span>delivery offices: Karachi and Kuala Lumpur</span></li><li><b>3</b><span>languages: English, German, Dutch and Spanish</span></li></ul>'
     hero =     hero = '<section class="hero page-hero doc-hero" aria-labelledby="ph-h"><div class="wrap hero-inner">%s<h1 id="ph-h">%s</h1><p class="updated">Last updated: %s</p><p class="lead">%s</p>%s</div></section>' % (cr, esc(p['h1']), UPDATED, inline(paras[0], site, url), stats)
