@@ -90,4 +90,107 @@
     }, { threshold: .6 });
     checks.forEach(function (c) { io.observe(c); });
   } else checks.forEach(function (c) { c.classList.add('done'); });
+
+  /* ================= motion layer ================= */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+  /* hero headline: word-by-word rise */
+  var h1 = $('.hero h1');
+  if (h1 && !reduce) {
+    var words = h1.textContent.trim().split(/\s+/);
+    h1.setAttribute('aria-label', h1.textContent.trim());
+    h1.innerHTML = words.map(function (w, i) { return '<span class="w" aria-hidden="true" style="--i:' + i + '"><span>' + w + '</span></span>'; }).join(' ');
+  }
+
+  /* mark elements for scroll reveal, staggering siblings */
+  var groups = [
+    ['.proof-grid > a', 0.1], ['.bento > .tile', 0.12], ['.who-grid > article', 0.1], ['.steps > li', 0.12], ['.acc > li', 0.08],
+    ['.big', 0], ['.sec-lead', 0.1], ['.stabs', 0.15], ['.window', 0.2], ['.where-in > *', 0.12], ['.closing-in > *', 0.12],
+    ['.seat .ph', 0], ['.hero-photo .ph', 0.1]
+  ];
+  var revealEls = [];
+  groups.forEach(function (g) {
+    $$(g[0]).forEach(function (el, i) { el.setAttribute('data-reveal', ''); el.style.setProperty('--d', (i * g[1]).toFixed(2) + 's'); revealEls.push(el); });
+  });
+  /* photos inside tiles/cards reveal with their card */
+  $$('.tile .ph, .who-grid .ph').forEach(function (el) { el.setAttribute('data-reveal', ''); revealEls.push(el); });
+  if (reduce || !('IntersectionObserver' in window)) revealEls.forEach(function (e) { e.classList.add('in'); });
+  else {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+    }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (e) { rio.observe(e); });
+  }
+
+  /* count-up on proof numbers */
+  $$('.proof-grid b').forEach(function (b) {
+    var m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+    var n = +m[1], rest = m[2]; b.innerHTML = '<span>' + (reduce ? n : 0) + '</span>' + rest;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var sp = b.firstChild, cio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; cio.disconnect();
+      var t0 = performance.now(), dur = 1400;
+      (function tick(t) { var p = clamp((t - t0) / dur, 0, 1); sp.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    }, { threshold: .6 });
+    cio.observe(b);
+  });
+
+  /* progress bar, condensing header, parallax photos, step line, marquee speed */
+  var bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  var header = $('.site-header'), steps2 = $('.steps'), stepLis = $$('.steps li'), parallax = $$('.ph'), lastY = window.scrollY, vel = 0, anim = null, ticking = false;
+  var mq = $('.marquee > div'); if (mq && mq.getAnimations) anim = mq.getAnimations()[0];
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    bar.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
+    if (header) {
+      header.classList.toggle('scrolled', y > 40);
+      var down = y > lastY && y > 400 && !(nav && nav.classList.contains('open')) && !$('.has-sub.open');
+      header.classList.toggle('away', down);
+    }
+    vel = vel * .8 + (y - lastY) * .2; lastY = y;
+    if (anim && anim.playbackRate !== undefined) anim.playbackRate = 1 + clamp(Math.abs(vel) / 6, 0, 5);
+    if (!reduce) parallax.forEach(function (f) {
+      var r = f.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+      var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      f.style.setProperty('--py', (clamp(p, -1, 1) * -7).toFixed(2) + '%');
+    });
+    if (steps2) {
+      var sr = steps2.getBoundingClientRect(), pr = clamp((vh * .7 - sr.top) / sr.height, 0, 1);
+      steps2.style.setProperty('--p', pr.toFixed(3));
+      stepLis.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top < vh * .7); });
+    }
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+  (function settle() { if (anim && Math.abs(vel) > .05) { vel *= .9; anim.playbackRate = 1 + clamp(Math.abs(vel) / 6, 0, 5); } requestAnimationFrame(settle); })();
+
+  if (fine && !reduce) {
+    /* magnetic buttons */
+    $$('.btn-dark,.btn-out,.big-btn,.go-btn,.mainnav a.cta').forEach(function (b) {
+      b.classList.add('mag');
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = (clamp((e.clientX - r.left - r.width / 2) * .22, -9, 9)) + 'px ' + (clamp((e.clientY - r.top - r.height / 2) * .3, -7, 7)) + 'px';
+      });
+      b.addEventListener('pointerleave', function () { b.style.translate = ''; });
+    });
+    /* builder card tilt */
+    var card = $('#builder');
+    if (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.classList.add('tilting');
+        card.style.transform = 'perspective(1100px) rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
+      });
+      card.addEventListener('pointerleave', function () { card.classList.remove('tilting'); card.style.transform = ''; });
+    }
+    /* hero light follows the pointer */
+    var hero = $('.hero');
+    if (hero) hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  }
 })();
