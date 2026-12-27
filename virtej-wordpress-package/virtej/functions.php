@@ -86,7 +86,7 @@ add_shortcode('virtej_posts', function ($atts) {
     return ob_get_clean();
 });
 
-/* Placeholder logo mark used as the browser tab icon. Replace with the final favicon when it is ready. */
+/* Browser tab icon: the Virtej mark cropped from the supplied logo. */
 add_action('wp_head', function () {
-    echo '<link rel="icon" href="' . esc_url(get_template_directory_uri() . '/assets/img/virtej-mark.svg') . '" type="image/svg+xml">' . "\n";
+    echo '<link rel="icon" href="' . esc_url(get_template_directory_uri() . '/assets/img/favicon.png') . '" type="image/png">' . "\n";
 }, 1);
