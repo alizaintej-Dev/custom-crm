@@ -46,7 +46,7 @@
       sum.className = 'team-sum' + (n ? '' : ' empty');
       sum.textContent = n ? n + (n === 1 ? ' person' : ' people') + ' on your ' + MODES[mode].label + '. We confirm the exact mix on a free call.' : 'Pick the roles you need above.';
       var q = keys.map(function (r) { return sel[r] + ' ' + r; }).join(', ');
-      go.href = '/contact/?need=' + encodeURIComponent(mode + ': ' + q);
+      go.href = '/contact/?need=' + encodeURIComponent(({ augment: 'Add engineers', white: 'White-label work for my clients', product: 'Build software' })[mode] + (q ? ': ' + q : ''));
     }
     function setMode(m) {
       mode = m; sel = {}; var s = MODES[m].start; Object.keys(s).forEach(function (k) { sel[k] = s[k]; });
@@ -55,6 +55,29 @@
     }
     $$('[data-mode]', bd).forEach(function (t) { t.addEventListener('click', function () { setMode(t.dataset.mode); }); });
     setMode('augment');
+  }
+
+
+  /* contact form */
+  var form = $('#cform');
+  if (form) {
+    var ok = $('[data-ok]', form), bad = $('[data-bad]', form), qs = new URLSearchParams(location.search);
+    var tsf = $('[data-ts]', form); if (tsf) tsf.value = Math.floor(Date.now() / 1000);
+    var need = qs.get('need'); if (need) { var m = $('[name=message]', form); if (m && !m.value) m.value = 'I would like to talk about: ' + need + '\n\n'; }
+    if (qs.get('sent')) { ok.hidden = false; ok.scrollIntoView({ block: 'center' }); }
+    else if (qs.get('error')) { bad.hidden = false; bad.scrollIntoView({ block: 'center' }); }
+    form.addEventListener('submit', function (e) {
+      var invalid = [];
+      $$('[required]', form).forEach(function (f) {
+        var good = f.value.trim() && (f.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim()));
+        f.setAttribute('aria-invalid', good ? 'false' : 'true'); if (!good) invalid.push(f);
+      });
+      if (invalid.length) { e.preventDefault(); bad.hidden = false; ok.hidden = true; invalid[0].focus(); return; }
+      bad.hidden = true;
+      if (form.getAttribute('action') === '#') { e.preventDefault(); ok.hidden = false; bad.hidden = true; form.reset(); ok.scrollIntoView({ block: 'center' }); return; }
+      var s = $('.send', form); s.disabled = true; s.textContent = 'Sending...';
+    });
+    $$('[required]', form).forEach(function (f) { f.addEventListener('input', function () { f.setAttribute('aria-invalid', 'false'); }); });
   }
 
   /* faq accordion */
@@ -108,14 +131,14 @@
   var groups = [
     ['.proof-grid > a', 0.1], ['.bento > .tile', 0.12], ['.who-grid > article', 0.1], ['.steps > li', 0.12], ['.acc > li', 0.08],
     ['.big', 0], ['.sec-lead', 0.1], ['.stabs', 0.15], ['.window', 0.2], ['.where-in > *', 0.12], ['.closing-in > *', 0.12],
-    ['.seat .ph', 0], ['.hero-photo .ph', 0.1]
+    ['.seat .ph', 0], ['.hero-photo .ph', 0.1], ['.belief-grid > article', 0.1], ['.office-grid > article', 0.1], ['.svc-group', 0], ['.prog-grid > a', 0.12], ['.leader', 0], ['.cform', 0], ['.contact-side > *', 0.12], ['.split > div', 0.1]
   ];
   var revealEls = [];
   groups.forEach(function (g) {
     $$(g[0]).forEach(function (el, i) { el.setAttribute('data-reveal', ''); el.style.setProperty('--d', (i * g[1]).toFixed(2) + 's'); revealEls.push(el); });
   });
   /* photos inside tiles/cards reveal with their card */
-  $$('.tile .ph, .who-grid .ph').forEach(function (el) { el.setAttribute('data-reveal', ''); revealEls.push(el); });
+  $$('.tile .ph, .who-grid .ph, .svc-group .ph, .split .ph, .contact-side .ph').forEach(function (el) { el.setAttribute('data-reveal', ''); revealEls.push(el); });
   if (reduce || !('IntersectionObserver' in window)) revealEls.forEach(function (e) { e.classList.add('in'); });
   else {
     var rio = new IntersectionObserver(function (es) {
