@@ -28,12 +28,9 @@ page,placeholder (fill in or remove the line)
 /web-and-mobile-app-development/,Confirm
 /tech-placement/,Confirm list
 /tech-placement/,"Confirm the fee model for placement, which differs from staff augmentation seats"
-/inventory-management-system/,Confirm feature list
 /inventory-management-system/,Confirm
-/complaint-management-system/,Confirm feature list
 /complaint-management-system/,Confirm integration options
 /workplace-monitoring/,Confirm: Pakistan and Malaysia (through partners) now; US through Virtechion later
-/workplace-monitoring/ai-assisted-monitoring/,Confirm the list you can deliver
 /workplace-monitoring/manual-monitoring/,Confirm remote and on-site options
 /workplace-monitoring/privacy-and-compliance/,Confirm default period
 /workplace-monitoring/privacy-and-compliance/,Have a lawyer review this page before publishing
@@ -47,7 +44,6 @@ page,placeholder (fill in or remove the line)
 /startup-clinic/,Add price or a range
 /startup-clinic/,Confirm
 /outsourcing-ninja/,"Confirm how to present this: as a virtej service, or as a separate brand with its own name and logo. the copy below treats it as a virtej service"
-/outsourcing-ninja/,Confirm and keep only what you deliver today
 /outsourcing-ninja/,Confirm target client types
 /outsourcing-ninja/,Confirm length
 /outsourcing-ninja/,Confirm reporting cadence
@@ -81,6 +77,8 @@ page,placeholder (fill in or remove the line)
 /privacy-policy/,Public email: add the privacy contact address
 /terms/,Legal: confirm wording
 /terms/,Legal: state the governing law and courts for website use
+/cookie-policy/,Legal: name the tool you use
+/cookie-policy/,Legal: confirm
 site-wide,"public email address (footer, Contact page, schema)"
 site-wide,"public phone number (footer, Contact page, schema)"
 site-wide,sameAs profile links (LinkedIn and others) for the Organization schema

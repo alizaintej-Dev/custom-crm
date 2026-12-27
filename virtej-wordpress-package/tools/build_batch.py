@@ -9,7 +9,9 @@ import render as R
 from render import *
 import extra_pages as X
 import service_v2 as V2
+import service_generic as SG
 V2_PAGES = {'/staff-augmentation/': V2.render_staff_aug}
+for _u in SG.CFG: V2_PAGES[_u] = SG.render_service
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 THEME = os.path.join(ROOT, 'virtej')

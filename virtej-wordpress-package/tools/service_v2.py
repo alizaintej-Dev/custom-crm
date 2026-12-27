@@ -14,6 +14,23 @@ def ic(name):
      'invoice': '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
      'doc': '<path d="M7 3h7l4 4v14H7V3z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
      'x': '<circle cx="12" cy="12" r="9"/><path d="M8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6"/>',
+     'chart': '<path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/>',
+     'camera': '<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/>',
+     'ticket': '<path d="M4 8a2 2 0 002-2h12a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H6a2 2 0 00-2-2v-2a2 2 0 000-4V8z"/><path d="M10 9h4M10 15h4"/>',
+     'box': '<path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+     'phone': '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+     'window': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+     'flag': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+     'pin': '<path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+     'briefcase': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/>',
+     'rocket': '<path d="M12 3c3.5 2 5 5.5 4.5 10l-2.5 2.5h-4L7.5 13C7 8.5 8.5 5 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M8.5 14.5L6 17l1 1.5 2.5-1M15.5 14.5L18 17l-1 1.5-2.5-1M12 17v4"/>',
+     'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+     'eye': '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+     'lock': '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+     'layers': '<path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5"/>',
+     'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+     'list': '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+     'alert': '<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/>',
      'plus': '<path d="M12 5v14M5 12h14"/>',
     }
     return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % P[name]
@@ -23,6 +40,11 @@ SPOT = {
  2: '<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="8" y="22" width="40" height="52" rx="8" fill="#fff" opacity=".5"/><rect x="72" y="22" width="40" height="52" rx="8" fill="#fff" opacity=".5"/><rect x="30" y="8" width="60" height="68" rx="9" fill="#fff"/><circle cx="60" cy="32" r="10" fill="#2314D0"/><path d="M42 62c2-9 9-13 18-13s16 4 18 13" fill="#4CA5DB"/><rect x="42" y="66" width="36" height="5" rx="2.5" fill="#D4FF3F"/></svg>',
  3: '<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="14" y="12" width="92" height="64" rx="9" fill="#fff"/><rect x="14" y="12" width="92" height="18" rx="9" fill="#2314D0"/><rect x="14" y="22" width="92" height="8" fill="#2314D0"/><circle cx="32" cy="21" r="3" fill="#D4FF3F"/><circle cx="43" cy="21" r="3" fill="#fff" opacity=".6"/><rect x="26" y="40" width="22" height="14" rx="4" fill="#cfd4e4"/><rect x="54" y="40" width="22" height="14" rx="4" fill="#D4FF3F"/><rect x="82" y="40" width="16" height="14" rx="4" fill="#cfd4e4"/><path d="M58 47l4 4 7-8" fill="none" stroke="#101114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="60" width="50" height="5" rx="2.5" fill="#cfd4e4"/></svg>',
  4: '<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="16" y="46" width="30" height="26" rx="7" fill="#fff"/><rect x="45" y="30" width="30" height="42" rx="7" fill="#fff"/><rect x="74" y="12" width="30" height="60" rx="7" fill="#D4FF3F"/><circle cx="31" cy="54" r="4" fill="#2314D0"/><circle cx="60" cy="38" r="4" fill="#2314D0"/><circle cx="89" cy="20" r="4" fill="#2314D0"/><circle cx="96" cy="12" r="11" fill="#2314D0"/><path d="M96 7v10M91 12h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+
+ 5: '<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="14" y="10" width="92" height="64" rx="9" fill="#fff"/><rect x="26" y="46" width="12" height="20" rx="3" fill="#cfd4e4"/><rect x="46" y="34" width="12" height="32" rx="3" fill="#2314D0"/><rect x="66" y="40" width="12" height="26" rx="3" fill="#cfd4e4"/><rect x="86" y="24" width="12" height="42" rx="3" fill="#D4FF3F"/><rect x="26" y="20" width="30" height="6" rx="3" fill="#cfd4e4"/></svg>',
+ 6: '<svg viewBox="0 0 120 84" aria-hidden="true"><path d="M60 8l32 12v22c0 18-13 29-32 36C41 71 28 60 28 42V20L60 8z" fill="#fff"/><path d="M46 43l10 10 18-20" fill="none" stroke="#2314D0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="64" r="12" fill="#D4FF3F"/><path d="M91 64h10" stroke="#101114" stroke-width="3" stroke-linecap="round"/></svg>',
+ 7: '<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="12" y="14" width="64" height="46" rx="8" fill="#fff"/><circle cx="44" cy="37" r="12" fill="#cfd4e4"/><circle cx="44" cy="37" r="5" fill="#2314D0"/><rect x="82" y="22" width="26" height="34" rx="7" fill="#4CA5DB"/><rect x="88" y="30" width="14" height="4" rx="2" fill="#fff"/><rect x="88" y="39" width="14" height="4" rx="2" fill="#fff"/><rect x="20" y="66" width="48" height="6" rx="3" fill="#D4FF3F"/></svg>',
+ 8: '<svg viewBox="0 0 120 84" aria-hidden="true"><rect x="10" y="12" width="32" height="60" rx="7" fill="#fff" opacity=".55"/><rect x="44" y="12" width="32" height="60" rx="7" fill="#fff"/><rect x="78" y="12" width="32" height="60" rx="7" fill="#fff" opacity=".55"/><rect x="49" y="20" width="22" height="14" rx="4" fill="#2314D0"/><rect x="49" y="38" width="22" height="14" rx="4" fill="#D4FF3F"/><rect x="15" y="20" width="22" height="14" rx="4" fill="#cfd4e4"/><rect x="83" y="20" width="22" height="14" rx="4" fill="#cfd4e4"/></svg>',
 }
 
 OVERLAP = ('<svg class="overlap" viewBox="0 0 520 250" role="img" aria-label="Your working day and the Virtej engineers\' working day, with the overlap hours highlighted">'

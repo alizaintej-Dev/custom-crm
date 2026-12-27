@@ -58,8 +58,8 @@ def build(url, site):
          ('What cookies are', _p('Cookies are small files a website stores in your browser. Some are needed for the site to work. Others help us understand how the site is used.', site, url)),
          ('The cookies we use', '<div class="tbl-wrap" tabindex="0"><table class="tbl"><thead><tr><th scope="col">Type</th><th scope="col">Purpose</th><th scope="col">Needs your consent</th></tr></thead><tbody>'
             '<tr><th scope="row">Strictly necessary</th><td>Keep the site secure and working, and remember your cookie choice.</td><td>No</td></tr>'
-            '<tr><th scope="row">Analytics</th><td>Count visits and show which pages are read. [Legal: name the tool you use.]</td><td>Yes, where the law requires it</td></tr>'
-            '<tr><th scope="row">Marketing</th><td>We do not use marketing cookies. [Legal: confirm.]</td><td>Not applicable</td></tr></tbody></table></div>'),
+            '<tr><th scope="row">Analytics</th><td>Count visits and show which pages are read. ' + inline('[Legal: name the tool you use.]', site, url) + '</td><td>Yes, where the law requires it</td></tr>'
+            '<tr><th scope="row">Marketing</th><td>We do not use marketing cookies. ' + inline('[Legal: confirm.]', site, url) + '</td><td>Not applicable</td></tr></tbody></table></div>'),
          ('How to control cookies', _p('You can accept or refuse non-essential cookies in the cookie banner, and you can delete cookies or block them in your browser settings. Blocking some cookies may affect how the site works.', site, url)),
          ('More information', _p('See our [privacy policy] for how we handle personal data, or use the [contact page] to ask us a question.', site, url)),
         ]
